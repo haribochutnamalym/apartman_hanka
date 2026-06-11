@@ -148,12 +148,19 @@
 
     .nav-toggle {
       display: none;
-      flex-direction: column;
-      gap: 5px;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
       padding: 4px;
       background: none;
       border: none;
+    }
+
+    .nav-toggle-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .nav-toggle span {
@@ -164,7 +171,17 @@
       transition: all 0.3s;
     }
 
+    .nav-toggle-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+
     nav:not(.solid) .nav-toggle span { background: var(--white); }
+    nav:not(.solid) .nav-toggle-text { color: var(--white); }
 
     /* ── HERO ── */
     #hero {
@@ -1323,7 +1340,10 @@
       <li><a href="#rezervace" class="nav-reserve">Rezervovat</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">
-      <span></span><span></span><span></span>
+      <div class="nav-toggle-lines">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="nav-toggle-text">Menu</span>
     </button>
   </div>
 </nav>
