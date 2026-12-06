@@ -1050,6 +1050,11 @@
       margin-bottom: 32px;
     }
 
+    .avail-nav { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .avail-nav-btn { width: 36px; height: 36px; border: 1px solid var(--rule); border-radius: 50%; background: var(--white); color: var(--dark); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+    .avail-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .avail-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
     .avail-calendar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -2315,28 +2320,36 @@
     }
   }
 
+  let calOffset = 0;
+
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function shiftCalendar(delta) {
+    calOffset = Math.max(0, Math.min(calOffset + delta, 11));
+    renderAvailability(document.getElementById('availabilityCalendar'), lastBusyRanges || []);
+  }
+
   function renderAvailability(container, busyRanges) {
     const cal = CALENDAR_I18N[currentLang] || CALENDAR_I18N.cz;
-    const dow = cal.dow;
-    const monthNames = cal.months;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     function isBusy(date) {
-      const d = date.toISOString().slice(0, 10);
+      const d = ymd(date);
       return busyRanges.some(r => d >= r.start && d < r.end);
     }
 
-    let html = '<div class="avail-calendar">';
+    let html = '<div class="avail-nav"><button type="button" class="avail-nav-btn" onclick="shiftCalendar(-1)" aria-label="Previous"' + (calOffset === 0 ? ' disabled' : '') + '>&#8249;</button><button type="button" class="avail-nav-btn" onclick="shiftCalendar(1)" aria-label="Next"' + (calOffset >= 11 ? ' disabled' : '') + '>&#8250;</button></div>';
+    html += '<div class="avail-calendar">';
     for (let m = 0; m < 2; m++) {
-      const year = today.getFullYear();
-      const month = today.getMonth() + m;
-      const monthDate = new Date(year, month, 1);
+      const monthDate = new Date(today.getFullYear(), today.getMonth() + calOffset + m, 1);
       const daysInMonth = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0).getDate();
-      const firstDow = (new Date(monthDate.getFullYear(), monthDate.getMonth(), 1).getDay() + 6) % 7;
+      const firstDow = (monthDate.getDay() + 6) % 7;
 
-      html += `<div class="avail-month"><div class="avail-month-title">${monthNames[monthDate.getMonth()]} ${monthDate.getFullYear()}</div><div class="avail-grid">`;
-      dow.forEach(d => { html += `<div class="avail-dow">${d}</div>`; });
+      html += '<div class="avail-month"><div class="avail-month-title">' + cal.months[monthDate.getMonth()] + ' ' + monthDate.getFullYear() + '</div><div class="avail-grid">';
+      cal.dow.forEach(d => { html += '<div class="avail-dow">' + d + '</div>'; });
       for (let i = 0; i < firstDow; i++) html += '<div class="avail-day empty"></div>';
       for (let day = 1; day <= daysInMonth; day++) {
         const date = new Date(monthDate.getFullYear(), monthDate.getMonth(), day);
@@ -2344,11 +2357,11 @@
         if (date < today) cls += ' past';
         else if (isBusy(date)) cls += ' booked';
         else cls += ' free';
-        html += `<div class="${cls}">${day}</div>`;
+        html += '<div class="' + cls + '">' + day + '</div>';
       }
       html += '</div></div>';
     }
-    html += '</div><div class="avail-legend"><span><span class="avail-legend-dot free"></span>Volno</span><span><span class="avail-legend-dot booked"></span>Obsazeno</span></div>';
+    html += '</div><div class="avail-legend"><span><span class="avail-legend-dot free"></span>' + cal.free + '</span><span><span class="avail-legend-dot booked"></span>' + cal.booked + '</span></div>';
     container.innerHTML = html;
   }
 
