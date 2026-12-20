@@ -107,7 +107,7 @@
     "@type": "AggregateRating",
     "ratingValue": "9.9",
     "bestRating": "10",
-    "reviewCount": "51"
+    "reviewCount": "60"
   }
 }
   </script>
@@ -115,7 +115,7 @@
   <link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -148,7 +148,7 @@
     }
 
     h1, h2, h3 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       line-height: 1.15;
       font-weight: 400;
     }
@@ -312,7 +312,7 @@
     }
 
     .nav-toggle-text {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1rem;
       font-weight: 400;
       letter-spacing: 0.08em;
@@ -717,7 +717,7 @@
     }
 
     .gitem-overlay span {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 0.85rem;
       font-weight: 400;
       letter-spacing: 0.15em;
@@ -817,7 +817,7 @@
     }
 
     .perk-number {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 3.5rem;
       font-weight: 300;
       color: var(--accent);
@@ -827,7 +827,7 @@
     }
 
     .perk-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.3rem;
       font-weight: 400;
       color: var(--black);
@@ -852,7 +852,7 @@
     }
 
     .vicinity-col h3 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.3rem;
       color: var(--black);
       margin-bottom: 24px;
@@ -910,7 +910,7 @@
     }
 
     .rating-big-num {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 7rem;
       font-weight: 300;
       color: var(--black);
@@ -924,7 +924,7 @@
     }
 
     .rating-word {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.5rem;
       color: var(--accent);
       margin-bottom: 4px;
@@ -987,7 +987,7 @@
     }
 
     .review-quote {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 4rem;
       color: var(--rule);
       line-height: 0.7;
@@ -1000,7 +1000,7 @@
       line-height: 1.85;
       color: var(--dark);
       font-style: italic;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.05rem;
       margin-bottom: 24px;
     }
@@ -1040,7 +1040,7 @@
 
     .review-score {
       margin-left: auto;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.5rem;
       font-weight: 600;
       color: var(--accent);
@@ -1058,7 +1058,7 @@
     }
 
     .rezervace-info h3 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.4rem;
       color: var(--black);
       margin: 28px 0 12px;
@@ -1122,7 +1122,7 @@
     }
 
     .avail-panel h3 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.8rem;
       font-weight: 400;
       color: var(--black);
@@ -1283,7 +1283,7 @@
     }
 
     .kontakt-value {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-size: 1.2rem;
       color: var(--dark);
     }
@@ -1576,6 +1576,86 @@
     .direct-cta-btn.whatsapp { background: #17803F; }
     #vybaveni .label { color: var(--accent2); }
     .footer-links a, .footer-copy { color: rgba(255,255,255,0.78); }
+
+    /* ══ Redesign: klidnější, „tištěný“ vzhled (stejné barvy a rozvržení) ══ */
+    h1, h2, h3 { text-wrap: balance; }
+    .section-lead, .review-text, .perk-desc { text-wrap: pretty; }
+    .about-lead { hyphens: auto; }
+
+    /* nadpisky sekcí: kurzíva jako v logu, linka přímo u nich */
+    .label { display: flex; align-items: center; gap: 12px; font-family: 'Lora', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; letter-spacing: 0.03em; text-transform: none; color: var(--accent2); margin-bottom: 10px; }
+    .label::before { content: ''; width: 36px; height: 1px; background: currentColor; opacity: 0.6; }
+    #vybaveni .label { color: var(--accent2); }
+    #kontakt .label { color: #9BC49B; }
+    .gallery-header .label { justify-content: center; }
+    .gallery-header .label::after { content: ''; width: 36px; height: 1px; background: currentColor; opacity: 0.6; }
+    .rule { display: none; }
+    .section-title { font-size: clamp(2rem, 3.8vw, 2.9rem); letter-spacing: 0.015em; margin-bottom: 24px; }
+
+    /* hero: sytější fotka, ztmavená jen tam, kde je text */
+    .hero-bg img { opacity: 1; }
+    .hero-bg::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 70% 45% at 50% 50%, rgba(17,17,17,0.5), rgba(17,17,17,0.2) 100%), linear-gradient(rgba(17,17,17,0.45), transparent 30%); }
+    .hero-bg::after { z-index: 2; }
+    .hero-content, .hero-scroll { z-index: 3; }
+    .hero-title { font-weight: 600; letter-spacing: 0.07em; margin-bottom: 36px; text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
+    .hero-sub:empty { display: none; }
+    .hero-scroll { animation: none; font-family: 'Lora', serif; font-style: italic; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: none; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+
+    .btn-primary:hover { transform: none; }
+    [data-a], [data-a].in { transform: none; }
+    [data-a] { transition: opacity 0.5s ease; transition-delay: 0s !important; }
+
+    /* vybavení: bez krabiček, jen linky */
+    .amenity-grid { gap: 0 32px; }
+    .amenity-item, .amenity-item:hover { background: transparent; border: 0; border-top: 1px solid #D5DCD0; padding: 24px 0 30px; transform: none; }
+    .amenity-name { font-family: 'Lora', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+    .amenity-desc { font-size: 0.82rem; }
+
+    /* galerie: popisky vidět pořád (i na telefonu) */
+    .gitem:hover img { transform: scale(1.025); }
+    .gitem-overlay, .gitem:hover .gitem-overlay { background: linear-gradient(transparent 62%, rgba(17,17,17,0.55)); align-items: flex-end; justify-content: flex-start; padding: 14px 18px; }
+    .gitem-overlay span { opacity: 1; font-style: italic; font-size: 1.1rem; letter-spacing: 0.03em; text-transform: none; }
+
+    .map-box { box-shadow: none; border: 1px solid var(--rule); }
+
+    /* hodnocení: otevřené sloupce místo karet */
+    .reviews-grid { gap: 40px; background: transparent; border: 0; }
+    .review-card { display: flex; flex-direction: column; background: transparent; padding: 28px 0 0; border-top: 1px solid var(--accent); }
+    .review-quote { display: none; }
+    .review-text { flex: 1; font-style: normal; font-size: 1.22rem; line-height: 1.6; }
+    .review-avatar { background: transparent; border: 1px solid var(--accent); color: var(--accent2); font-family: 'Lora', serif; font-size: 1.15rem; }
+    .review-meta { color: var(--mid); }
+
+    /* rezervace: velké číslice místo koleček */
+    .step { align-items: baseline; gap: 18px; }
+    .step-num { width: 18px; height: auto; border-radius: 0; background: none; color: var(--accent); font-family: 'Lora', serif; font-style: italic; font-size: 1.9rem; font-weight: 400; line-height: 1; }
+    .conditions-list li::before { content: none; }
+    .avail-panel { box-shadow: 0 18px 50px -30px rgba(42,61,42,0.35); }
+
+    .cookie-settings { font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    /* kontakt: teplá bílá z palety */
+    .kontakt-item { background: var(--bg); }
+    .kontakt-label { font-family: 'Lora', serif; font-style: italic; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; }
+    .kontakt-value { font-size: 1.35rem; }
+    .kontakt-sub { color: var(--mid); }
+
+    @media (min-width: 961px) { .rating-top { grid-template-columns: 540px 1fr; } }
+    @media (max-width: 960px) {
+      .reviews-grid { gap: 36px; }
+      .section-title { font-size: 2.1rem; }
+    }
+
+    /* ── Lora je širší než Cormorant: o něco menší stupně ── */
+    .hero-title { font-size: clamp(1.8rem, 3.8vw, 3.2rem); letter-spacing: 0.05em; line-height: 1.25; }
+    .section-title { font-size: clamp(1.75rem, 3.1vw, 2.4rem); letter-spacing: 0; }
+    .review-text { font-size: 1.02rem; line-height: 1.75; }
+    .label { font-size: 1.1rem; }
+    .rating-big-num { font-weight: 400; font-size: 6rem; }
+    @media (max-width: 960px) { .section-title { font-size: 1.75rem; } }
+    @media (max-width: 600px) { .hero-title { font-size: 2rem; } }
+    .avail-panel h3 { font-size: 1.45rem; }
+    .rezervace-layout > * { min-width: 0; }
+    @media (max-width: 600px) { .avail-panel { padding: 24px 18px; } .avail-panel h3, .section-title { hyphens: auto; overflow-wrap: break-word; } }
   </style>
 </head>
 <body>
@@ -1595,7 +1675,7 @@
       <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
       <li><a href="#rezervace" class="nav-reserve" data-i18n="nav.reserve">Rezervovat</a></li>
       <li class="lang-switch">
-        <button class="lang-toggle" id="langToggle" type="button">🌐 <span id="langCode">CZ</span></button>
+        <button class="lang-toggle" id="langToggle" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-2px; margin-right:4px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langCode">CZ</span></button>
         <div class="lang-menu" id="langMenu">
           <button type="button" data-lang="cz">Čeština</button>
           <button type="button" data-lang="en">English</button>
@@ -1646,7 +1726,7 @@
         <img loading="lazy" decoding="async" src="img/foto-1.jpg" alt="Obývací pokoj Apartmán Hanka" />
         <a class="about-photo-badge" href="https://www.booking.com/hotel/cz/apartman-hanka-vsetin.cs.html#tab-reviews" target="_blank" rel="noopener" style="text-decoration:none; cursor:pointer;">
           <span class="badge-score">9,9/10</span>
-          <span class="badge-label" data-i18n="badge.count">51 ověřených hodnocení</span>
+          <span class="badge-label" data-i18n="badge.count">60 ověřených hodnocení</span>
           <span class="badge-label" style="color:var(--accent); font-size:0.65rem; margin-top:2px;">Booking.com ↗</span>
         </a>
       </div>
@@ -1907,18 +1987,18 @@
       <div>
         <div class="rating-big-num">9,9<span>/10</span></div>
         <div class="rating-word" data-i18n="reviews.ratingWord">Naprosto výjimečné</div>
-        <div class="rating-count" data-i18n="reviews.ratingCount">51 OVĚŘENÝCH HODNOCENÍ</div>
+        <div class="rating-count" data-i18n="reviews.ratingCount">60 OVĚŘENÝCH HODNOCENÍ</div>
         <div class="rating-bars">
           <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar1">Personál</span><div class="rbar-track"><div class="rbar-fill" style="width:100%"></div></div><span class="rbar-val">10</span></div>
-          <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar2">Čistota</span><div class="rbar-track"><div class="rbar-fill" style="width:99%"></div></div><span class="rbar-val">9,9</span></div>
+          <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar2">Čistota</span><div class="rbar-track"><div class="rbar-fill" style="width:100%"></div></div><span class="rbar-val">10</span></div>
           <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar3">Pohodlí</span><div class="rbar-track"><div class="rbar-fill" style="width:99%"></div></div><span class="rbar-val">9,9</span></div>
-          <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar4">Zařízení</span><div class="rbar-track"><div class="rbar-fill" style="width:98%"></div></div><span class="rbar-val">9,8</span></div>
+          <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar4">Zařízení</span><div class="rbar-track"><div class="rbar-fill" style="width:99%"></div></div><span class="rbar-val">9,9</span></div>
           <div class="rbar"><span class="rbar-name">Wi-Fi</span><div class="rbar-track"><div class="rbar-fill" style="width:100%"></div></div><span class="rbar-val">10</span></div>
           <div class="rbar"><span class="rbar-name" data-i18n="reviews.bar6">Cena/kvalita</span><div class="rbar-track"><div class="rbar-fill" style="width:100%"></div></div><span class="rbar-val">10</span></div>
         </div>
       </div>
       <div>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; line-height:1.7; color:var(--dark); font-style:italic;">
+        <p style="font-family:'Lora', serif; font-size:1.25rem; font-weight:400; line-height:1.7; color:var(--dark); font-style:italic;">
           <span data-i18n="reviews.ownerQuote">„Nejsme velký hotel s recepcí. Jsme dva lidi, kteří mají apartmán rádi a chtějí, aby se v něm hosté cítili dobře."</span>
         </p>
         <p style="font-size:0.8rem; color:var(--mid); margin-top:16px; letter-spacing:0.05em;"><span data-i18n="reviews.ownerName">— Majitelé Apartmánu Hanka</span></p>
@@ -1927,36 +2007,36 @@
     <div class="reviews-grid">
       <div class="review-card" data-a>
         <span class="review-quote">"</span>
-        <p class="review-text" data-i18n="reviews.testimonial1">Apartmán je v samostatném domě, vlastně celé patro. Je velmi prostorný a dobře vybavený. Vsude čisto. Nic nám v něm nechybělo. Do centra Rožnova je to opravdu kousek. Majitelé jsou velmi milí a vstřícní. Budeme přátelům doporučovat.</p>
+        <p class="review-text" data-i18n="reviews.testimonial1">Skvělá lokalita, ubytování nabízí veškerý komfort, velice příjemní a milí majitelé. Vřele doporučujeme, blízko do centra města i do hor. Děkujeme.</p>
+        <div class="review-author">
+          <div class="review-avatar">V</div>
+          <div>
+            <div class="review-name">Věra</div>
+            <div class="review-meta" data-i18n="reviews.meta1">Česká republika · září 2026</div>
+          </div>
+          <div class="review-score">10</div>
+        </div>
+      </div>
+      <div class="review-card" data-a>
+        <span class="review-quote">"</span>
+        <p class="review-text" data-i18n="reviews.testimonial2">Majitelé neskutečně milí, vstřícní a ochotní lidé. Ubytování v naprosté čistotě, v nadstandardní výbavě, apartmán prostorný, prosvětlený včetně veliké koupelny. Mnoho místa a skříní na oblečení i jiné věci. Prostě jsme se cítili jako doma.</p>
         <div class="review-author">
           <div class="review-avatar">P</div>
           <div>
-            <div class="review-name">Přemysl</div>
-            <div class="review-meta" data-i18n="reviews.meta1">🇨🇿 Česká republika · duben 2025</div>
+            <div class="review-name">Petr</div>
+            <div class="review-meta" data-i18n="reviews.meta2">Česká republika · červen 2026</div>
           </div>
           <div class="review-score">10</div>
         </div>
       </div>
       <div class="review-card" data-a>
         <span class="review-quote">"</span>
-        <p class="review-text" data-i18n="reviews.testimonial2">Od příjezdu do konce pobytu vše perfektní. Nedaleko centra. Krásná lokalita, vše potřebné k dispozici nebo v dosahu. Ubytování, vybavení, nadstandardní vstřícnost a jednání majitelů. Parkování přímo na pozemku.</p>
+        <p class="review-text" data-i18n="reviews.testimonial3">Majitelé jsou úžasní, usměvaví, ochotní. Ubytování skvělé, čisté, voňavé. Vůbec nic nám nechybělo. Rádi se sem opět vrátíme. Vřele doporučuji.</p>
         <div class="review-author">
-          <div class="review-avatar">S</div>
+          <div class="review-avatar">A</div>
           <div>
-            <div class="review-name">Svatas</div>
-            <div class="review-meta" data-i18n="reviews.meta2">🇨🇿 Česká republika · srpen 2025</div>
-          </div>
-          <div class="review-score">10</div>
-        </div>
-      </div>
-      <div class="review-card" data-a>
-        <span class="review-quote">"</span>
-        <p class="review-text" data-i18n="reviews.testimonial3">Apartmán čistý, prostorný, plně vybavený, úplné soukromí, prostě není co vytknout, z naší strany naprostá spokojenost. Majitelé velice milí lidé.</p>
-        <div class="review-author">
-          <div class="review-avatar">I</div>
-          <div>
-            <div class="review-name">Ivana</div>
-            <div class="review-meta" data-i18n="reviews.meta3">🇨🇿 Česká republika · září 2025</div>
+            <div class="review-name">Alexandra</div>
+            <div class="review-meta" data-i18n="reviews.meta3">Česká republika · květen 2026</div>
           </div>
           <div class="review-score">10</div>
         </div>
@@ -2171,7 +2251,7 @@
       'about.feat6.title': 'Balcony with seating', 'about.feat6.desc': 'View of the courtyard',
       'about.feat7.title': 'Up to 5 guests', 'about.feat7.desc': '2 bedrooms · comfort for the whole family',
       'about.feat8.title': 'Response within 24 hours', 'about.feat8.desc': 'We handle inquiries quickly, with no fees',
-      'badge.count': '51 verified reviews',
+      'badge.count': '60 verified reviews',
       'gallery.title': 'Take a look inside',
       'gallery.bedroom': 'Bedroom', 'gallery.bedroom2': 'Bedroom II', 'gallery.balcony': 'Balcony',
       'gallery.kitchen': 'Kitchen', 'gallery.bathroom': 'Bathroom',
@@ -2192,16 +2272,16 @@
       'location.lead': 'Rožnov pod Radhoštěm — the gateway to the Beskids. Nature, culture, and good food, all within walking distance.',
       'location.heading1': 'Attractions & nature', 'location.heading2': 'Restaurants & transport',
       'reviews.label': 'Guest reviews', 'reviews.title': 'What our guests say',
-      'reviews.ratingWord': 'Exceptional', 'reviews.ratingCount': '51 VERIFIED REVIEWS',
+      'reviews.ratingWord': 'Exceptional', 'reviews.ratingCount': '60 VERIFIED REVIEWS',
       'reviews.bar1': 'Staff', 'reviews.bar2': 'Cleanliness', 'reviews.bar3': 'Comfort', 'reviews.bar4': 'Facilities', 'reviews.bar6': 'Value for money',
       'reviews.ownerQuote': '"We are not a big hotel with a reception desk. We are two people who love this apartment and want our guests to feel good in it."',
       'reviews.ownerName': '— The owners of Apartmán Hanka',
-      'reviews.testimonial1': "The apartment is in a separate house — actually the whole floor. It's very spacious and well equipped. Everything was clean. We lacked for nothing. It's really close to the center of Rožnov. The owners are very friendly and helpful. We'll be recommending it to friends.",
-      'reviews.meta1': '🇨🇿 Czech Republic · April 2025',
-      'reviews.testimonial2': 'From arrival to the end of our stay, everything was perfect. Close to the center. Beautiful location, everything you need available or nearby. Accommodation, amenities, and above-standard friendliness from the owners. Parking right on the property.',
-      'reviews.meta2': '🇨🇿 Czech Republic · August 2025',
-      'reviews.testimonial3': 'The apartment is clean, spacious, fully equipped, with complete privacy — simply nothing to fault, we were completely satisfied. The owners are very kind people.',
-      'reviews.meta3': '🇨🇿 Czech Republic · September 2025',
+      'reviews.testimonial1': 'Great location, the accommodation offers every comfort, very pleasant and kind owners. Warmly recommended, close to both the town centre and the mountains. Thank you.',
+      'reviews.meta1': 'Czech Republic · September 2026',
+      'reviews.testimonial2': 'The owners are incredibly kind, welcoming and helpful. Spotlessly clean, above-standard equipment, a spacious and bright apartment including a large bathroom. Plenty of room and wardrobes. We simply felt at home.',
+      'reviews.meta2': 'Czech Republic · June 2026',
+      'reviews.testimonial3': 'The owners are wonderful, smiling and helpful. The accommodation is great, clean and fresh. We lacked nothing at all. We will gladly come back. Warmly recommended.',
+      'reviews.meta3': 'Czech Republic · May 2026',
       'rezervace.label': 'Availability', 'rezervace.title': 'Check availability',
       'rezervace.lead': "See when the apartment is available and book your stay directly with us — no extra commission.",
       'rezervace.howTitle': 'How it works',
@@ -2239,7 +2319,7 @@
       'about.feat6.title': 'Balkon mit Sitzgelegenheit', 'about.feat6.desc': 'Blick auf den Innenhof',
       'about.feat7.title': 'Bis zu 5 Gäste', 'about.feat7.desc': 'Zwei Schlafzimmer, Komfort für die ganze Familie',
       'about.feat8.title': 'Antwort innerhalb von 24 Stunden', 'about.feat8.desc': 'Wir bearbeiten Anfragen schnell und ohne Gebühren',
-      'badge.count': '51 verifizierte Bewertungen',
+      'badge.count': '60 verifizierte Bewertungen',
       'gallery.title': 'Werfen Sie einen Blick hinein',
       'gallery.bedroom': 'Schlafzimmer', 'gallery.bedroom2': 'Schlafzimmer II', 'gallery.balcony': 'Balkon',
       'gallery.kitchen': 'Küche', 'gallery.bathroom': 'Badezimmer',
@@ -2260,16 +2340,16 @@
       'location.lead': 'Rožnov pod Radhoštěm — das Tor zu den Beskiden. Natur, Kultur und gutes Essen in Gehweite.',
       'location.heading1': 'Attraktionen & Natur', 'location.heading2': 'Restaurants & Verkehr',
       'reviews.label': 'Gästebewertungen', 'reviews.title': 'Was unsere Gäste sagen',
-      'reviews.ratingWord': 'Außergewöhnlich', 'reviews.ratingCount': '51 VERIFIZIERTE BEWERTUNGEN',
+      'reviews.ratingWord': 'Außergewöhnlich', 'reviews.ratingCount': '60 VERIFIZIERTE BEWERTUNGEN',
       'reviews.bar1': 'Personal', 'reviews.bar2': 'Sauberkeit', 'reviews.bar3': 'Komfort', 'reviews.bar4': 'Ausstattung', 'reviews.bar6': 'Preis/Leistung',
       'reviews.ownerQuote': '„Wir sind kein großes Hotel mit Rezeption. Wir sind zwei Menschen, die ihr Apartment lieben und möchten, dass sich unsere Gäste darin wohlfühlen."',
       'reviews.ownerName': '— Die Besitzer von Apartmán Hanka',
-      'reviews.testimonial1': 'Das Apartment befindet sich in einem eigenen Haus — eigentlich das gesamte Stockwerk. Es ist sehr geräumig und gut ausgestattet. Überall sauber. Es hat uns an nichts gefehlt. Ins Zentrum von Rožnov ist es wirklich nur ein Katzensprung. Die Besitzer sind sehr freundlich und zuvorkommend. Wir werden es Freunden weiterempfehlen.',
-      'reviews.meta1': '🇨🇿 Tschechien · April 2025',
-      'reviews.testimonial2': 'Vom Ankommen bis zum Ende des Aufenthalts war alles perfekt. Nahe am Zentrum. Wunderschöne Lage, alles Nötige vorhanden oder in der Nähe. Unterkunft, Ausstattung, überdurchschnittliche Freundlichkeit und Umgang der Besitzer. Parken direkt auf dem Grundstück.',
-      'reviews.meta2': '🇨🇿 Tschechien · August 2025',
-      'reviews.testimonial3': 'Das Apartment ist sauber, geräumig, voll ausgestattet, mit vollständiger Privatsphäre — es gibt einfach nichts zu bemängeln, wir waren rundum zufrieden. Die Besitzer sind sehr freundliche Menschen.',
-      'reviews.meta3': '🇨🇿 Tschechien · September 2025',
+      'reviews.testimonial1': 'Tolle Lage, die Unterkunft bietet jeden Komfort, sehr angenehme und nette Besitzer. Sehr empfehlenswert, nah zum Stadtzentrum und in die Berge. Danke.',
+      'reviews.meta1': 'Tschechien · September 2026',
+      'reviews.testimonial2': 'Unglaublich nette, entgegenkommende und hilfsbereite Besitzer. Absolut sauber, überdurchschnittlich ausgestattet, das Apartment geräumig und hell, samt großem Bad. Viel Platz und Schränke. Wir haben uns wie zu Hause gefühlt.',
+      'reviews.meta2': 'Tschechien · Juni 2026',
+      'reviews.testimonial3': 'Die Besitzer sind wunderbar, herzlich und hilfsbereit. Die Unterkunft ist großartig, sauber und duftend. Es hat uns an nichts gefehlt. Wir kommen gern wieder. Sehr empfehlenswert.',
+      'reviews.meta3': 'Tschechien · Mai 2026',
       'rezervace.label': 'Verfügbarkeit', 'rezervace.title': 'Verfügbarkeit prüfen',
       'rezervace.lead': 'Sehen Sie, wann das Apartment frei ist, und buchen Sie Ihren Aufenthalt direkt bei uns — ohne zusätzliche Provision.',
       'rezervace.howTitle': 'So funktioniert es',
@@ -2307,7 +2387,7 @@
       'about.feat6.title': 'Balkon z miejscem do siedzenia', 'about.feat6.desc': 'Widok na podwórko',
       'about.feat7.title': 'Do 5 gości', 'about.feat7.desc': '2 sypialnie · komfort dla całej rodziny',
       'about.feat8.title': 'Odpowiedź w ciągu 24 godzin', 'about.feat8.desc': 'Zapytania rozpatrujemy szybko, bez opłat',
-      'badge.count': '51 zweryfikowanych opinii',
+      'badge.count': '60 zweryfikowanych opinii',
       'gallery.title': 'Zajrzyj do środka',
       'gallery.bedroom': 'Sypialnia', 'gallery.bedroom2': 'Sypialnia II', 'gallery.balcony': 'Balkon',
       'gallery.kitchen': 'Kuchnia', 'gallery.bathroom': 'Łazienka',
@@ -2328,16 +2408,16 @@
       'location.lead': 'Rożnów pod Radhoszczem — brama do Beskidów. Przyroda, kultura i dobre jedzenie w zasięgu spaceru.',
       'location.heading1': 'Atrakcje i przyroda', 'location.heading2': 'Restauracje i transport',
       'reviews.label': 'Opinie gości', 'reviews.title': 'Co mówią nasi goście',
-      'reviews.ratingWord': 'Wyjątkowe', 'reviews.ratingCount': '51 ZWERYFIKOWANYCH OPINII',
+      'reviews.ratingWord': 'Wyjątkowe', 'reviews.ratingCount': '60 ZWERYFIKOWANYCH OPINII',
       'reviews.bar1': 'Personel', 'reviews.bar2': 'Czystość', 'reviews.bar3': 'Komfort', 'reviews.bar4': 'Wyposażenie', 'reviews.bar6': 'Stosunek jakości do ceny',
       'reviews.ownerQuote': '„Nie jesteśmy dużym hotelem z recepcją. Jesteśmy dwojgiem ludzi, którzy kochają ten apartament i chcą, żeby goście dobrze się w nim czuli."',
       'reviews.ownerName': '— Właściciele Apartamentu Hanka',
-      'reviews.testimonial1': 'Apartament znajduje się w oddzielnym domu — właściwie całe piętro. Jest bardzo przestronny i dobrze wyposażony. Wszędzie czysto. Niczego nam nie brakowało. Do centrum Rożnowa naprawdę kawałek drogi. Właściciele są bardzo mili i pomocni. Będziemy polecać znajomym.',
-      'reviews.meta1': '🇨🇿 Czechy · kwiecień 2025',
-      'reviews.testimonial2': 'Od przyjazdu do końca pobytu wszystko perfekcyjne. Blisko centrum. Piękna lokalizacja, wszystko, czego potrzeba, dostępne lub w zasięgu. Zakwaterowanie, wyposażenie, ponadstandardowa uprzejmość i podejście właścicieli. Parking bezpośrednio na posesji.',
-      'reviews.meta2': '🇨🇿 Czechy · sierpień 2025',
-      'reviews.testimonial3': 'Apartament czysty, przestronny, w pełni wyposażony, pełna prywatność, po prostu nie ma się do czego przyczepić, z naszej strony pełna satysfakcja. Właściciele to bardzo mili ludzie.',
-      'reviews.meta3': '🇨🇿 Czechy · wrzesień 2025',
+      'reviews.testimonial1': 'Świetna lokalizacja, kwatera zapewnia pełen komfort, bardzo sympatyczni i mili właściciele. Gorąco polecamy, blisko do centrum i w góry. Dziękujemy.',
+      'reviews.meta1': 'Czechy · wrzesień 2026',
+      'reviews.testimonial2': 'Właściciele niesamowicie mili, życzliwi i pomocni. Idealna czystość, ponadstandardowe wyposażenie, apartament przestronny i jasny, z dużą łazienką. Dużo miejsca i szaf. Czuliśmy się jak w domu.',
+      'reviews.meta2': 'Czechy · czerwiec 2026',
+      'reviews.testimonial3': 'Właściciele są wspaniali, uśmiechnięci i pomocni. Kwatera świetna, czysta i pachnąca. Niczego nam nie brakowało. Chętnie tu wrócimy. Gorąco polecam.',
+      'reviews.meta3': 'Czechy · maj 2026',
       'rezervace.label': 'Dostępność', 'rezervace.title': 'Sprawdź dostępność terminu',
       'rezervace.lead': 'Sprawdź, kiedy apartament jest wolny, i zarezerwuj pobyt bezpośrednio u nas — bez dodatkowej prowizji.',
       'rezervace.howTitle': 'Jak to działa',
