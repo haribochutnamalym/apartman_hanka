@@ -1550,6 +1550,21 @@
       .footer-inner { flex-direction: column; text-align: center; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
     }
+    /* ── Cookie lišta ── */
+    .cookie-bar { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 900; max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 16px 20px; background: var(--bg); color: var(--black); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); font-size: 0.88rem; line-height: 1.5; }
+    .cookie-bar[hidden], .cookie-overlay[hidden] { display: none; }
+    .cookie-overlay { position: fixed; inset: 0; z-index: 899; background: rgba(17,17,17,0.55); }
+    .cookie-bar p { margin: 0; flex: 1; }
+    .cookie-actions { display: flex; gap: 8px; }
+    .cookie-actions button { font: inherit; font-weight: 500; cursor: pointer; padding: 9px 18px; border-radius: 8px; border: 0; color: #fff; white-space: nowrap; transition: filter 0.2s; }
+    #cookieDeny { background: transparent; color: var(--mid); text-decoration: underline; padding-left: 10px; padding-right: 10px; }
+    #cookieAccept { background: #A5613A; padding-left: 28px; padding-right: 28px; }
+    .cookie-actions button:hover { filter: brightness(0.9); }
+    .cookie-settings { font: inherit; font-size: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: rgba(255,255,255,0.78); }
+    @media (max-width: 600px) {
+      .cookie-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+      .cookie-actions button { flex: 1; }
+    }
     /* ── Přístupnost: kontrast ── */
     .label { color: var(--green2); }
     #kontakt .label { color: #9BC49B; }
@@ -2052,10 +2067,21 @@
       <li><a href="#hodnoceni" data-i18n="nav.reviews">Hodnocení</a></li>
       <li><a href="#rezervace" data-i18n="nav.reserveSection">Rezervace</a></li>
       <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+      <li><button type="button" class="cookie-settings" id="cookieSettings">Cookies</button></li>
     </ul>
     <span class="footer-copy">© 2025 Apartmán Hanka · Rožnov pod Radhoštěm</span>
   </div>
 </footer>
+
+<!-- COOKIES -->
+<div class="cookie-overlay" id="cookieOverlay" hidden></div>
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-modal="true" aria-label="Cookies" hidden>
+  <p data-i18n="cookie.text">Pomozte nám web vylepšit. S vaším souhlasem si přes cookies změříme, co si tu prohlížíte.</p>
+  <div class="cookie-actions">
+    <button type="button" id="cookieDeny" data-i18n="cookie.deny">Odmítnout</button>
+    <button type="button" id="cookieAccept" data-i18n="cookie.accept">Souhlasím</button>
+  </div>
+</div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
@@ -2129,6 +2155,7 @@
   // ── i18n ──
   const translations = {
     en: {
+      'cookie.text': 'Help us improve the site. With your consent, we use cookies to measure what you look at here.', 'cookie.deny': 'Decline', 'cookie.accept': 'Accept',
       'nav.about': 'About', 'nav.gallery': 'Gallery', 'nav.amenities': 'Amenities', 'nav.reviews': 'Reviews',
       'nav.contact': 'Contact', 'nav.reserve': 'Book now', 'nav.reserveSection': 'Booking', 'nav.menu': 'Menu',
       'hero.title': 'Your home<br />in the heart of the Beskids',
@@ -2196,6 +2223,7 @@
       'kontakt.addressLabel': 'Address',
     },
     de: {
+      'cookie.text': 'Helfen Sie uns, die Website zu verbessern. Mit Ihrer Zustimmung messen wir per Cookies, was Sie sich hier ansehen.', 'cookie.deny': 'Ablehnen', 'cookie.accept': 'Zustimmen',
       'nav.about': 'Über uns', 'nav.gallery': 'Galerie', 'nav.amenities': 'Ausstattung', 'nav.reviews': 'Bewertungen',
       'nav.contact': 'Kontakt', 'nav.reserve': 'Buchen', 'nav.reserveSection': 'Buchung', 'nav.menu': 'Menü',
       'hero.title': 'Ihr Zuhause<br />mitten in den Beskiden',
@@ -2263,6 +2291,7 @@
       'kontakt.addressLabel': 'Adresse',
     },
     pl: {
+      'cookie.text': 'Pomóż nam ulepszyć stronę. Za Twoją zgodą zmierzymy za pomocą plików cookie, co tu oglądasz.', 'cookie.deny': 'Odrzuć', 'cookie.accept': 'Zgadzam się',
       'nav.about': 'O apartamencie', 'nav.gallery': 'Galeria', 'nav.amenities': 'Wyposażenie', 'nav.reviews': 'Opinie',
       'nav.contact': 'Kontakt', 'nav.reserve': 'Rezerwuj', 'nav.reserveSection': 'Rezerwacja', 'nav.menu': 'Menu',
       'hero.title': 'Twój dom<br />w sercu Beskidów',
@@ -2456,6 +2485,70 @@
   }
 
   loadAvailability();
+
+  // ── Google Analytics (spouští se až po souhlasu) ──
+  const GA_ID = 'G-DZWHBEWBG7';
+  const cookieBar = document.getElementById('cookieBar');
+  let gaLoaded = false;
+
+  function gtag() { window.dataLayer.push(arguments); }
+
+  function loadAnalytics() {
+    window['ga-disable-' + GA_ID] = false;
+    // jen na ostré doméně, ať se do statistik nepočítá lokální testování
+    if (gaLoaded || !/(^|\.)apartmanhanka\.cz$/.test(location.hostname)) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  function removeAnalyticsCookies() {
+    window['ga-disable-' + GA_ID] = true;
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => n.indexOf('_ga') === 0).forEach(n => {
+      ['', '; domain=.apartmanhanka.cz'].forEach(d => { document.cookie = n + '=; max-age=0; path=/' + d; });
+    });
+  }
+
+  // dokud si návštěvník nevybere, zbytek stránky nejde ovládat ani posouvat
+  function showCookies(open) {
+    cookieBar.hidden = !open;
+    document.getElementById('cookieOverlay').hidden = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    document.querySelectorAll('body > nav, body > section, body > header, body > div, body > footer').forEach(el => {
+      if (el !== cookieBar) el.inert = open;
+    });
+  }
+
+  function setConsent(value) {
+    localStorage.setItem('consent', value);
+    showCookies(false);
+    if (value === 'granted') loadAnalytics(); else removeAnalyticsCookies();
+  }
+
+  document.getElementById('cookieAccept').addEventListener('click', () => setConsent('granted'));
+  document.getElementById('cookieDeny').addEventListener('click', () => setConsent('denied'));
+  document.getElementById('cookieSettings').addEventListener('click', () => { showCookies(true); });
+
+  const consent = localStorage.getItem('consent');
+  if (consent === 'granted') loadAnalytics();
+  else if (consent !== 'denied') showCookies(true);
+
+  // měření kliknutí na kontakty a Booking
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || !gaLoaded || localStorage.getItem('consent') !== 'granted') return;
+    const href = a.getAttribute('href');
+    const name = href.startsWith('tel:') ? 'klik_telefon'
+      : href.startsWith('mailto:') ? 'klik_email'
+      : href.includes('wa.me') ? 'klik_whatsapp'
+      : href.includes('booking.com') ? 'klik_booking' : null;
+    if (name) gtag('event', name);
+  });
 </script>
 </body>
 </html>
