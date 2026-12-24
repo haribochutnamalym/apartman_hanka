@@ -1677,9 +1677,11 @@
     .hero-bg::before { background: linear-gradient(to top, rgba(17,17,17,0.72), rgba(17,17,17,0.1) 60%), linear-gradient(rgba(17,17,17,0.45), transparent 25%); }
 
     /* o apartmánu: hodnocení jako popisek pod fotkou, fakta bez ikon */
-    .about-photo-badge { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; background: none; border: 0; box-shadow: none; padding: 12px 0 0; text-align: left; }
-    .about-photo-badge .badge-score { font-size: 1.3rem; }
-    .about-photo-badge .badge-label { text-transform: none; letter-spacing: 0; font-size: 0.85rem !important; margin: 0 !important; }
+    @media (min-width: 961px) {
+      .about-photo-badge { padding: 17px 21px; }
+      .about-photo-badge .badge-score { font-size: 1.65rem; }
+      .about-photo-badge .badge-label { font-size: 0.69rem; }
+    }
     .feat-icon, .amenity-icon, .vicinity-emoji, .kontakt-icon { display: none; }
     .about-features { margin-top: 48px; border-top: 0; gap: 0 32px; }
     .feat, .feat:nth-child(odd), .feat:nth-child(even) { padding: 14px 0; border: 0; border-top: 1px solid var(--rule); }
