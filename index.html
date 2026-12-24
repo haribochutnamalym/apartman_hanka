@@ -2618,17 +2618,32 @@
   if (consent === 'granted') loadAnalytics();
   else if (consent !== 'denied') showCookies(true);
 
-  // měření kliknutí na kontakty a Booking
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || !gaLoaded || localStorage.getItem('consent') !== 'granted') return;
+  // měření kliknutí: každá věc má vlastní událost, "misto" říká, odkud se kliklo
+  function eventFor(el) {
+    const section = el.closest('nav') ? 'menu' : el.closest('footer') ? 'paticka' : (el.closest('section') || {}).id || 'jine';
+    const misto = section === 'hero' ? 'uvod' : section;
+    const photo = el.closest('.gitem');
+    if (photo) return ['otevreni_fotky', { misto, fotka: photo.querySelector('img').getAttribute('src').split('/').pop() }];
+    const lang = el.closest('#langMenu button');
+    if (lang) return ['zmena_jazyka', { misto, jazyk: lang.getAttribute('data-lang') }];
+    if (el.closest('.avail-nav-btn')) return ['listovani_kalendare', { misto }];
+    const a = el.closest('a[href]');
+    if (!a) return null;
     const href = a.getAttribute('href');
-    const name = href.startsWith('tel:') ? 'klik_telefon'
-      : href.startsWith('mailto:') ? 'klik_email'
-      : href.includes('wa.me') ? 'klik_whatsapp'
-      : href.includes('booking.com') ? 'klik_booking' : null;
-    if (name) gtag('event', name);
-  });
+    if (href.startsWith('tel:')) return ['klik_telefon', { misto }];
+    if (href.startsWith('mailto:')) return ['klik_email', { misto }];
+    if (href.includes('wa.me')) return ['klik_whatsapp', { misto }];
+    if (href.includes('booking.com')) return ['klik_booking', { misto }];
+    if (a.matches('.nav-reserve, .btn-primary')) return ['klik_rezervovat', { misto }];
+    if (a.matches('.direct-cta-btn.secondary')) return ['klik_napsat_email', { misto }];
+    if (href.startsWith('#')) return ['klik_navigace', { misto, polozka: href.slice(1) }];
+    return null;
+  }
+  document.addEventListener('click', e => {
+    if (!gaLoaded || localStorage.getItem('consent') !== 'granted') return;
+    const found = eventFor(e.target);
+    if (found) gtag('event', found[0], found[1]);
+  }, true);
 </script>
 </body>
 </html>
