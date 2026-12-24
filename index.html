@@ -1656,6 +1656,82 @@
     .avail-panel h3 { font-size: 1.45rem; }
     .rezervace-layout > * { min-width: 0; }
     @media (max-width: 600px) { .avail-panel { padding: 24px 18px; } .avail-panel h3, .section-title { hyphens: auto; overflow-wrap: break-word; } }
+
+    /* ══ Redesign 2: bez šablonových prvků ══ */
+    :root { --radius: 2px; }
+    .label, .rule, .hero-scroll { display: none !important; }
+    [data-a], [data-a].in { opacity: 1; transform: none; transition: none; }
+    .section-title { margin-bottom: 20px; }
+    .gallery-header { text-align: left; padding: 80px 0 32px; }
+
+    /* menu a tlačítka bez verzálek */
+    .nav-links a, .footer-links a, .cookie-settings { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+    .btn, .nav-reserve { text-transform: none; letter-spacing: 0 !important; font-size: 0.95rem; border-radius: var(--radius); }
+    .lang-toggle { border-radius: var(--radius); }
+
+    /* úvod: fotka a nadpis vlevo dole */
+    #hero { align-items: flex-end; }
+    .hero-content { text-align: left; width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 32px 130px; }
+    .hero-actions { justify-content: flex-start; }
+    .hero-title { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.1; margin-bottom: 28px; }
+    .hero-bg::before { background: linear-gradient(to top, rgba(17,17,17,0.72), rgba(17,17,17,0.1) 60%), linear-gradient(rgba(17,17,17,0.45), transparent 25%); }
+
+    /* o apartmánu: hodnocení jako popisek pod fotkou, fakta bez ikon */
+    .about-photo-badge { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; background: none; border: 0; box-shadow: none; padding: 12px 0 0; text-align: left; }
+    .about-photo-badge .badge-score { font-size: 1.3rem; }
+    .about-photo-badge .badge-label { text-transform: none; letter-spacing: 0; font-size: 0.85rem !important; margin: 0 !important; }
+    .feat-icon, .amenity-icon, .vicinity-emoji, .kontakt-icon { display: none; }
+    .about-features { margin-top: 48px; border-top: 0; gap: 0 32px; }
+    .feat, .feat:nth-child(odd), .feat:nth-child(even) { padding: 14px 0; border: 0; border-top: 1px solid var(--rule); }
+    .feat-text strong { font-size: 0.95rem; }
+    .feat-text span { font-size: 0.85rem; }
+
+    /* vybavení: prostý seznam */
+    .amenity-header { margin-bottom: 36px; align-items: start; }
+    .amenity-grid { grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+    .amenity-item, .amenity-item:hover { padding: 16px 0 18px; }
+    .amenity-name { font-size: 1.1rem; }
+
+    /* okolí: tečkované vodicí linky */
+    .vicinity-item { border: 0; padding: 8px 0; gap: 8px; }
+    .vicinity-left { flex: 1; }
+    .vicinity-left::after { content: ''; flex: 1; border-bottom: 1px dotted #AEBBA6; transform: translateY(5px); }
+
+    /* hodnocení: čísla bez grafů, recenze pod sebou */
+    .rbar-track { display: none; }
+    .rbar { justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 7px 0; font-size: 0.85rem; }
+    .rating-bars { gap: 0 32px; }
+    .reviews-grid { grid-template-columns: 1fr; gap: 0; }
+    .review-card { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; padding: 28px 0; border-top: 1px solid var(--rule); }
+    .review-author { grid-column: 1; grid-row: 1; border: 0; padding: 0; }
+    .review-text { grid-column: 2; grid-row: 1; margin: 0; max-width: 640px; font-size: 1.15rem; line-height: 1.65; }
+    .review-avatar, .review-score { display: none; }
+
+    /* rezervace */
+    .avail-panel { box-shadow: none; }
+    .direct-cta-btn { border-radius: var(--radius); }
+
+    /* kontakt: rovnou na zelené, bez karet */
+    .kontakt-grid { background: none; border: 0; gap: 48px; margin-top: 32px; }
+    .kontakt-item { background: none; text-align: left; padding: 20px 0 0; border-top: 1px solid rgba(255,255,255,0.22); }
+    .kontakt-label { color: #9BC49B; }
+    .kontakt-value, .kontakt-value a { color: #fff; }
+    .kontakt-value a:hover { color: var(--warm); }
+    .kontakt-sub { color: rgba(255,255,255,0.7); }
+
+    @media (min-width: 961px) { .rating-top { grid-template-columns: 420px 1fr; } }
+    @media (max-width: 960px) {
+      .amenity-grid { grid-template-columns: repeat(2, 1fr); gap: 0 24px; }
+      .review-card { grid-template-columns: 1fr; gap: 14px; }
+      .review-author, .review-text { grid-column: 1; grid-row: auto; }
+      .review-author { order: 2; }
+      .kontakt-grid { gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .hero-content { padding: 0 20px 110px; }
+      .hero-actions { align-items: flex-start; }
+      .hero-title { font-size: 2.3rem; }
+    }
   </style>
 </head>
 <body>
@@ -2149,7 +2225,7 @@
       <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
       <li><button type="button" class="cookie-settings" id="cookieSettings">Cookies</button></li>
     </ul>
-    <span class="footer-copy">© 2025 Apartmán Hanka · Rožnov pod Radhoštěm</span>
+    <span class="footer-copy">© 2026 Apartmán Hanka · Rožnov pod Radhoštěm</span>
   </div>
 </footer>
 
